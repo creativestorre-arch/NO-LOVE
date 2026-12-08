@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رسالة عتاب</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fff0f3;
+      color: #5a1830;
+    }
+
+    main {
+      width: min(90%, 700px);
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 7vw, 4rem);
+      margin-bottom: 35px;
+    }
+
+    input, button {
+      font: inherit;
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+
+    input {
+      border: 1px solid #c98da1;
+      width: min(80%, 300px);
+    }
+
+    button {
+      border: 0;
+      background: #a8325a;
+      color: white;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.8rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>مجاش ف بالك تيجي تطمن عليا مجاش ف بالك تيجي تصالحني </h1>
+
+    <form id="nameForm">
+      <input id="nameInput" type="text" placeholder="اكتبي اسمك" required>
+      <button type="submit">اظهر الرسالة</button>
+    </form>
+
+    <p id="message"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("nameForm");
+    const nameInput = document.getElementById("nameInput");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      message.textContent = `${name}، اتفووو عليك وعلي اشكالك يا عاق`;
+      message.style.display = "block";
+    });
+  </script>
+</body>
+</html>
